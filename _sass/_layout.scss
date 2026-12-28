@@ -241,3 +241,7 @@ html.dark footer.site a{ color: $muted-dark; }
 @include mobile{
   body{ padding: 0 1rem; }
 }
+
+// The Disqus forum is fixed to its light colour scheme, so its text is dark.
+// Give it a light panel in dark mode to keep comments readable.
+html.dark .comments{ background: #fff; color: #222; padding: 16px; border-radius: 6px; }
