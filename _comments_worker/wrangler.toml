@@ -12,7 +12,7 @@ HOLD_ALL = "0"
 binding = "DB"
 database_name = "blog-comments"
 # Filled in from the output of: npx wrangler d1 create blog-comments
-database_id = "REPLACE_ME"
+database_id = "24c737c9-614f-44b5-832e-dcd72ac7ad58"
 
 # Secrets (never in this file): ADMIN_TOKEN and IP_SALT, set with
 # npx wrangler secret put <NAME>
