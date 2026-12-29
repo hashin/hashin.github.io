@@ -1,0 +1,100 @@
+<section class="comments hc" id="comments" data-api="{{ site.comments_api }}">
+  <div class="idx-year" id="hc-count">Comments</div>
+  <div id="hc-list"></div>
+  <form id="hc-form">
+    <p id="hc-replying" hidden></p>
+    <input name="name" placeholder="Your name" maxlength="60" required autocomplete="name">
+    <input name="website" class="hc-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <textarea name="body" placeholder="Write a comment…" rows="4" maxlength="4000" required></textarea>
+    <button>Post comment</button>
+    <span id="hc-status" role="status"></span>
+  </form>
+  <noscript>Please enable JavaScript to read and write comments.</noscript>
+</section>
+
+<script>
+(function () {
+  var box = document.getElementById('comments');
+  var api = box.dataset.api + '/comments';
+  var post = new URL({{ page.url | jsonify }}, location.origin).pathname;
+  var form = document.getElementById('hc-form');
+  var list = document.getElementById('hc-list');
+  var status = document.getElementById('hc-status');
+  var replying = document.getElementById('hc-replying');
+  var parent = null;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text; // never innerHTML: this is readers' text
+    return n;
+  }
+
+  function stopReplying() {
+    parent = null;
+    replying.hidden = true;
+  }
+
+  function view(c) {
+    var item = el('div', 'hc-item');
+    var head = el('p', 'idx-meta');
+    head.append(el('strong', '', c.name), c.is_author ? ' (author)' : '', ' · ' +
+      new Date(c.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+    var reply = el('button', 'hc-link', 'Reply');
+    reply.type = 'button';
+    reply.onclick = function () {
+      parent = c.id;
+      var cancel = el('button', 'hc-link', 'Cancel');
+      cancel.type = 'button';
+      cancel.onclick = stopReplying;
+      replying.replaceChildren('Replying to ' + c.name + ' · ', cancel);
+      replying.hidden = false;
+      form.elements.body.focus();
+    };
+    item.append(head, el('p', 'hc-body', c.body), reply);
+    return item;
+  }
+
+  function load() {
+    fetch(api + '?post=' + encodeURIComponent(post))
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (data) {
+        var nodes = {};
+        list.replaceChildren();
+        data.comments.forEach(function (c) { nodes[c.id] = view(c); });
+        data.comments.forEach(function (c) {
+          (nodes[c.parent_id] || list).append(nodes[c.id]);
+        });
+        var n = data.comments.length;
+        document.getElementById('hc-count').textContent = n === 1 ? '1 comment' : n + ' comments';
+      })
+      .catch(function () { list.textContent = 'Comments could not be loaded. Please try again later.'; });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = form.querySelector('button:not([type])');
+    button.disabled = true;
+    status.textContent = 'Posting…';
+    fetch(api, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        post: post, parent: parent, name: form.elements.name.value,
+        body: form.elements.body.value, website: form.elements.website.value
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error); return d; }); })
+      .then(function (d) {
+        form.elements.body.value = '';
+        stopReplying();
+        status.textContent = d.status === 'pending' ? 'Thanks. It will appear once approved.' : 'Posted.';
+        load();
+      })
+      .catch(function (err) { status.textContent = err.message || 'Could not post. Please try again.'; })
+      .then(function () { button.disabled = false; });
+  });
+
+  load();
+})();
+</script>

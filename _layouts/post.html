@@ -27,7 +27,24 @@ layout: default
     {{ content }}
   </div>
 
-  {% include disqus.html %}
+  {% if site.comments_api and site.comments_api != "" %}
+    {% include comments.html %}
+  {% else %}
+    {% include disqus.html %}
+  {% endif %}
+
+  {% if page.read_next.size > 0 %}
+  <nav class="read-next" aria-label="Read next">
+    <div class="idx-year">Read next</div>
+    {% for next in page.read_next %}
+    {% assign _nt = next.tags | join: ' ' | append: ' ' | append: next.categories | downcase %}
+    <div class="idx-row">
+      <h2 class="idx-title{% if _nt contains 'malayalam' %} mal{% endif %}"><a href="{{ next.url | relative_url }}">{{ next.title }}</a></h2>
+      <p class="idx-meta">{{ next.date | date: '%-d %b %Y' }} &middot; {{ next.content | number_of_words | divided_by: 200 | at_least: 1 }} min</p>
+    </div>
+    {% endfor %}
+  </nav>
+  {% endif %}
 </article>
 
 <script>

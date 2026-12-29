@@ -1,0 +1,18 @@
+name = "blog-comments"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://blog.hashin.me"
+# "1" holds every new comment until you approve it.
+HOLD_ALL = "0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blog-comments"
+# Filled in from the output of: npx wrangler d1 create blog-comments
+database_id = "REPLACE_ME"
+
+# Secrets (never in this file): ADMIN_TOKEN and IP_SALT, set with
+# npx wrangler secret put <NAME>

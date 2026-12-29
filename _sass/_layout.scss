@@ -114,6 +114,29 @@ html.dark .idx-meta{ color: $muted-dark; }
 }
 html.dark .pager{ border-top-color: $rule-dark; }
 
+.read-next{ margin-top: 3em; }
+.read-next .idx-row:last-child{ border-bottom: 0; }
+
+.hc{
+  margin-top: 3em;
+  .hc-item .hc-item{ margin-left: 1.2em; padding-left: 1em; border-left: 2px solid $rule; }
+  .hc-item{ margin-top: 1.2em; p{ margin: 0 0 0.3em; } }
+  .hc-body{ white-space: pre-wrap; overflow-wrap: anywhere; }
+  form{ margin-top: 2em; }
+  input, textarea{
+    display: block; box-sizing: border-box; width: 100%; margin-bottom: 0.7em; padding: 0.6em 0.8em;
+    font: inherit; color: inherit; background: transparent; border: 1px solid $rule; border-radius: 4px;
+  }
+  .hc-trap{ position: absolute; left: -9999px; }
+  button{ font: inherit; color: inherit; background: transparent; border: 1px solid $muted; border-radius: 4px; padding: 0.35em 1em; cursor: pointer; }
+  .hc-link{ border: 0; padding: 0; text-decoration: underline; font-size: 0.95rem; }
+}
+html.dark .hc{
+  .hc-item .hc-item, input, textarea{ border-color: $rule-dark; }
+  button{ border-color: $muted-dark; }
+  .hc-link{ border: 0; }
+}
+
 //
 // Article
 //

@@ -39,6 +39,10 @@ footer-links:
 # You can find your shortname on the Settings page of your Disqus account
 disqus: hashin
 
+# Address of our own comment Worker (see _comments_worker/README.md).
+# While this is empty, posts keep using Disqus.
+comments_api: ""
+
 # Enter your Google Analytics 4 Measurement ID (e.g. G-XXXXXXXXXX) to activate tracking
 google_analytics: G-1XPRRMNKM3
 
