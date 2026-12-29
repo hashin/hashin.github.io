@@ -9,7 +9,17 @@
 	    // ?fbclid=, ?utm_... and the like still show the same comments.
 	    var disqus_config = function () {
 	        this.page.url = new URL({{ page.url | jsonify }}, 'https://blog.hashin.me').href;
+
+	        // The forum is set to "light" in Disqus. This undocumented flag makes
+	        // Disqus pick colours and typeface from the page instead.
+	        if (this.experiment) this.experiment.force_auto_styles = true;
 	    };
+
+	    // Disqus reads the page colours only when it loads, so reload it when
+	    // the theme is toggled.
+	    new MutationObserver(function () {
+	        if (window.DISQUS) DISQUS.reset({ reload: true, config: disqus_config });
+	    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
 	    (function() {
 	        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
