@@ -2,7 +2,7 @@
 categories: [philosophy, film]
 
 layout: post
-title: "Irandu Vaanam - Bring back the movies that do magic!"
+title: "Irandu Vaanam - give us more movies that do magic!"
 image: "https://baradwajrangan.wordpress.com/wp-content/uploads/2026/12/irandu-vaanam.png"
 date: '2026-12-29 14:04:24'
 published: true
